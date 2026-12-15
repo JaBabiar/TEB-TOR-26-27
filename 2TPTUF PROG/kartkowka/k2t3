@@ -1,0 +1,51 @@
+## Etap 1: Przygotowanie bazy danych (Biblioteka mediów)
+
+Utwórz bazę danych `biblioteka_mediow`, tabelę `pozycje` oraz wprowadź przykładowe rekordy, wykonując poniższy skrypt SQL:
+
+```sql
+CREATE DATABASE IF NOT EXISTS biblioteka_mediow CHARACTER SET utf8mb4 COLLATE utf8mb4_polish_ci;
+USE biblioteka_mediow;
+
+CREATE TABLE IF NOT EXISTS pozycje (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tytul VARCHAR(150) NOT NULL,
+    gatunek VARCHAR(80) NOT NULL,
+    tworca VARCHAR(80) NOT NULL,
+    rok_wydania INT NOT NULL
+);
+
+INSERT INTO pozycje (tytul, gatunek, tworca, rok_wydania) VALUES
+('Wiedźmin 3: Dziki Gon', 'RPG', 'CD Projekt RED', 2015),
+('Cyberpunk 2077', 'RPG', 'CD Projekt RED', 2020),
+('Gothic II: Noc Kruka', 'RPG', 'Piranha Bytes', 2003),
+('Counter-Strike 2', 'FPS', 'Valve', 2023),
+('Half-Life: Alyx', 'FPS', 'Valve', 2020),
+('Doom Eternal', 'FPS', 'id Software', 2020),
+('Gran Turismo 7', 'Wyścigi', 'Polyphony Digital', 2022),
+('Forza Horizon 5', 'Wyścigi', 'Playground Games', 2021),
+('Assetto Corsa Competizione', 'Wyścigi', 'Kunos Simulazioni', 2019),
+('Hollow Knight', 'Metroidvania', 'Team Cherry', 2017),
+('Ori and the Will of the Wisps', 'Metroidvania', 'Moon Studios', 2020),
+('Stardew Valley', 'Symulacja', 'ConcernedApe', 2016),
+('Cities: Skylines', 'Strategia', 'Colossal Order', 2015),
+('Frostpunk', 'Strategia', '11 bit studios', 2018),
+('It Takes Two', 'Przygodowa', 'Hazelight Studios', 2021),
+('Red Dead Redemption 2', 'Przygodowa', 'Rockstar Games', 2018),
+('The Last of Us Part I', 'Przygodowa', 'Naughty Dog', 2022),
+('Portal 2', 'Logiczna', 'Valve', 2011),
+('The Talos Principle 2', 'Logiczna', 'Croteam', 2023),
+('Hades', 'Roguelike', 'Supergiant Games', 2020);
+
+```
+
+---
+
+## Etap 2: Wyszukiwarka tytułów (Metoda GET)
+
+1. W pliku `index.html` (lub `index.php`) stwórz poprawny semantycznie formularz HTML wykorzystujący **metodę GET** (pamiętaj o atrybucie `lang="pl"` oraz powiązaniu pola `<input>` ze znacznikiem `<label>`).
+2. Formularz ma przesyłać wpisane dane do nowego pliku o nazwie `szukaj_pozycji.php`.
+3. W pliku `szukaj_pozycji.php` napisz skrypt PHP, który:
+* Nawiąże połączenie z bazą danych `biblioteka_mediow`.
+* Wykona zapytanie `SELECT` wyszukujące pozycje zawierające wpisaną frazę w tytule **lub** gatunku (np. używając operatora `LIKE '%...%'`).
+* Zamknie połączenie z bazą danych po pobraniu wyników.
+4. Wyświetl pobrane dane w czytelnej formie (np. lista `<ul>`, tabela `<table>` lub karty z nagłówkami/obramowaniem) tak, aby **każda pozycja była wyraźnie wizualnie oddzielona od pozostałych** i zawierała wszystkie informacje: tytuł, gatunek, twórcę oraz rok wydania (wraz z dopiskiem `r.`).
